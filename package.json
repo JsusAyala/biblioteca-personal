@@ -9,7 +9,7 @@
     "test": "jest --runInBand --coverage"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
   },
   "license": "MIT",
   "jest": {

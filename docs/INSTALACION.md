@@ -1,7 +1,7 @@
 # Manual de instalación
 
 ## Requisitos
-- Node.js 18 o superior (recomendado 20) y npm
+- Node.js 22 o superior (recomendado 24) y npm
 - Git
 - (Opcional) Docker y Docker Compose
 

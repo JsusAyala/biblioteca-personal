@@ -13,7 +13,7 @@ Cada usuario se registra, busca libros en **Open Library** (API externa) y los o
 | Capa | Tecnología |
 |---|---|
 | Frontend | HTML + CSS + JavaScript (SPA sin frameworks, servida por Express) |
-| Backend | Node.js 18+ · Express 4 · API REST propia |
+| Backend | Node.js 22+ · Express 4 · API REST propia |
 | Base de datos | SQLite (`better-sqlite3`) |
 | Seguridad | JWT, bcrypt, Zod, Helmet, CORS, rate limiting |
 | Servicio externo | Open Library Search API (sin API key) |
