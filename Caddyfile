@@ -1,0 +1,5 @@
+{$DOMAIN} {
+    # Caddy obtiene y renueva el certificado TLS automáticamente y redirige HTTP -> HTTPS
+    encode gzip
+    reverse_proxy app:3000
+}

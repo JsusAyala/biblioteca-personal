@@ -1,0 +1,61 @@
+:root {
+  --bg: #edf1f3; --panel: #fff; --ink: #14232b; --muted: #5b6b73; --line: #c9d3d8;
+  --accent: #8c2f39; --accent-ink: #fff; --teal: #2f5d62; --gold: #b8892b;
+  --radius: 6px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 "Public Sans", system-ui, sans-serif; }
+h1, h2 { font-family: Fraunces, Georgia, serif; font-weight: 600; margin: 0; }
+h1 { font-size: 1.6rem; } h2 { font-size: 1.15rem; margin-bottom: .6rem; }
+.top { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.5rem; background: var(--ink); color: #fff; }
+#session { display: flex; align-items: center; gap: .8rem; font-size: .9rem; }
+main { max-width: 1100px; margin: 1.5rem auto; padding: 0 1rem; }
+input, select, button { font: inherit; }
+input, select { width: 100%; padding: .55rem .7rem; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; color: var(--ink); }
+input:focus-visible, select:focus-visible, button:focus-visible { outline: 3px solid var(--teal); outline-offset: 1px; }
+button { cursor: pointer; border-radius: var(--radius); padding: .55rem 1rem; border: 1px solid transparent; }
+.primary { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.primary:hover { background: #742730; }
+.ghost { background: transparent; border-color: var(--line); color: inherit; }
+.top .ghost { border-color: #5c717b; }
+.ghost:hover { border-color: var(--teal); }
+.error { color: #a31d2b; min-height: 1.2em; margin: .4rem 0; font-size: .9rem; }
+.hint { color: var(--muted); font-size: .85rem; margin: 0; }
+
+.auth { max-width: 380px; margin: 3rem auto; background: var(--panel); padding: 1.5rem; border: 1px solid var(--line); border-radius: var(--radius); }
+.tabs { display: flex; gap: .5rem; margin-bottom: 1rem; }
+.tab { flex: 1; background: none; border: 0; border-bottom: 3px solid transparent; border-radius: 0; font-weight: 600; color: var(--muted); }
+.tab.active { color: var(--ink); border-color: var(--accent); }
+form label { display: block; margin-bottom: .8rem; font-weight: 500; font-size: .9rem; }
+form label input { margin-top: .25rem; }
+#auth-form .primary { width: 100%; }
+
+.layout { display: grid; grid-template-columns: 340px 1fr; gap: 1.5rem; align-items: start; }
+.panel, .shelf { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.2rem; }
+.panel form { display: grid; gap: .5rem; margin-bottom: 1rem; }
+.results { list-style: none; margin: 0 0 1.5rem; padding: 0; display: grid; gap: .5rem; max-height: 340px; overflow: auto; }
+.results li { display: grid; grid-template-columns: 40px 1fr auto; gap: .6rem; align-items: center; padding: .4rem; border: 1px solid var(--line); border-radius: var(--radius); font-size: .85rem; }
+.results img, .cover { width: 40px; height: 58px; object-fit: cover; background: var(--line); border-radius: 2px; }
+.results small, .books small { color: var(--muted); display: block; }
+.results button { padding: .3rem .6rem; font-size: .8rem; }
+
+.shelf-head { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-items: end; }
+.filters { display: flex; gap: .5rem; } .filters input { width: 220px; } .filters select { width: 130px; }
+.books { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: .6rem; }
+.books li { display: grid; grid-template-columns: 8px 48px 1fr auto; gap: .8rem; align-items: center; padding: .6rem .8rem .6rem 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.spine { align-self: stretch; background: var(--muted); }
+.st-leyendo .spine { background: var(--gold); } .st-leido .spine { background: var(--teal); } .st-por_leer .spine { background: var(--accent); }
+.cover { width: 48px; height: 70px; }
+.books strong { font-family: Fraunces, Georgia, serif; }
+.actions { display: flex; gap: .4rem; align-items: center; }
+.actions select { width: auto; padding: .3rem; }
+.stars button { background: none; border: 0; padding: 0 .05rem; font-size: 1.1rem; color: var(--line); }
+.stars button.on { color: var(--gold); }
+.del { background: none; color: var(--accent); border-color: var(--line); padding: .3rem .6rem; font-size: .8rem; }
+.empty { color: var(--muted); padding: 1.5rem 0; }
+
+@media (max-width: 800px) {
+  .layout { grid-template-columns: 1fr; }
+  .books li { grid-template-columns: 8px 1fr; } .books .cover { display: none; } .actions { grid-column: 2; flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: no-preference) { button { transition: background .15s, border-color .15s; } }

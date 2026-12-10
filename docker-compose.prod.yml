@@ -1,0 +1,24 @@
+# Producción con HTTPS automático (Let's Encrypt) mediante Caddy como proxy inverso.
+# Uso:  DOMAIN=biblioteca.midominio.com docker compose -f docker-compose.prod.yml up -d --build
+services:
+  app:
+    build: .
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      DB_PATH: /app/data/biblioteca.db
+    volumes: [dbdata:/app/data]
+    restart: unless-stopped
+  caddy:
+    image: caddy:2
+    ports: ["80:80", "443:443"]
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on: [app]
+    restart: unless-stopped
+volumes:
+  dbdata:
+  caddy_data:

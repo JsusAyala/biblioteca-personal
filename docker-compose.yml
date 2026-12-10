@@ -1,0 +1,13 @@
+# Desarrollo/local:  docker compose up --build
+services:
+  app:
+    build: .
+    ports: ["3000:3000"]
+    env_file: .env
+    environment:
+      NODE_ENV: development   # en local sin HTTPS; en producción usa docker-compose.prod.yml
+      DB_PATH: /app/data/biblioteca.db
+    volumes:
+      - dbdata:/app/data
+volumes:
+  dbdata:

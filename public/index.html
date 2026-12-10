@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biblioteca Personal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Biblioteca Personal</h1>
+    <div id="session" hidden>
+      <span id="who"></span>
+      <button id="logout" class="ghost">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Vista: acceso -->
+    <section id="auth-view" class="auth">
+      <div class="tabs" role="tablist">
+        <button id="tab-login" class="tab active" role="tab">Iniciar sesión</button>
+        <button id="tab-register" class="tab" role="tab">Crear cuenta</button>
+      </div>
+      <form id="auth-form" novalidate>
+        <label id="name-row" hidden>Nombre <input id="name" autocomplete="name" maxlength="60"></label>
+        <label>Correo <input id="email" type="email" autocomplete="email" required></label>
+        <label>Contraseña <input id="password" type="password" autocomplete="current-password" minlength="8" required></label>
+        <p class="hint" id="pass-hint" hidden>Mínimo 8 caracteres, con letras y números.</p>
+        <p class="error" id="auth-error" role="alert"></p>
+        <button type="submit" id="auth-submit" class="primary">Entrar</button>
+      </form>
+    </section>
+
+    <!-- Vista: app -->
+    <div id="app-view" class="layout" hidden>
+      <aside class="panel">
+        <h2>Buscar en Open Library</h2>
+        <form id="search-form">
+          <input id="search-q" placeholder="Título o autor" minlength="2" maxlength="100" required>
+          <button class="primary">Buscar</button>
+        </form>
+        <p class="error" id="search-error" role="alert"></p>
+        <ul id="results" class="results"></ul>
+
+        <h2>Agregar manualmente</h2>
+        <form id="manual-form">
+          <input id="m-title" placeholder="Título" maxlength="200" required>
+          <input id="m-author" placeholder="Autor" maxlength="200">
+          <button class="ghost">Agregar</button>
+        </form>
+      </aside>
+
+      <section class="shelf">
+        <div class="shelf-head">
+          <h2>Mi estantería</h2>
+          <div class="filters">
+            <input id="filter-q" placeholder="Filtrar por título o autor" maxlength="100">
+            <select id="filter-status" aria-label="Estado">
+              <option value="">Todos</option>
+              <option value="por_leer">Por leer</option>
+              <option value="leyendo">Leyendo</option>
+              <option value="leido">Leídos</option>
+            </select>
+          </div>
+        </div>
+        <p class="error" id="shelf-error" role="alert"></p>
+        <ul id="books" class="books"></ul>
+        <p id="empty" class="empty" hidden>Tu estantería está vacía. Busca un libro a la izquierda para agregar el primero.</p>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

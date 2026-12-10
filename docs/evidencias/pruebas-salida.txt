@@ -1,0 +1,36 @@
+
+> biblioteca-personal@1.0.0 test
+> jest --runInBand --coverage
+
+PASS tests/auth.test.js
+PASS tests/books.test.js
+------------------|---------|----------|---------|---------|-------------------
+File              | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+------------------|---------|----------|---------|---------|-------------------
+All files         |   95.47 |    80.73 |   94.44 |   98.47 |                   
+ src              |   92.15 |    65.38 |      75 |   93.75 |                   
+  app.js          |   93.54 |    33.33 |   66.66 |   96.42 | 32                
+  config.js       |      80 |    77.77 |     100 |      80 | 16                
+  db.js           |    90.9 |       50 |     100 |    90.9 | 7                 
+  errors.js       |     100 |      100 |     100 |     100 |                   
+ src/middleware   |      92 |    80.64 |     100 |     100 |                   
+  auth.js         |      95 |    91.66 |     100 |     100 | 14                
+  errorHandler.js |   72.72 |    68.75 |     100 |     100 | 9-14              
+  validate.js     |     100 |      100 |     100 |     100 |                   
+ src/models       |     100 |    95.23 |     100 |     100 |                   
+  bookModel.js    |     100 |    95.23 |     100 |     100 | 24                
+  userModel.js    |     100 |      100 |     100 |     100 |                   
+ src/routes       |     100 |      100 |     100 |     100 |                   
+  admin.js        |     100 |      100 |     100 |     100 |                   
+  auth.js         |     100 |      100 |     100 |     100 |                   
+  books.js        |     100 |      100 |     100 |     100 |                   
+  search.js       |     100 |      100 |     100 |     100 |                   
+ src/services     |   89.47 |    54.54 |   66.66 |     100 |                   
+  openLibrary.js  |   89.47 |    54.54 |   66.66 |     100 | 19-26             
+------------------|---------|----------|---------|---------|-------------------
+
+Test Suites: 2 passed, 2 total
+Tests:       21 passed, 21 total
+Snapshots:   0 total
+Time:        4.74 s, estimated 5 s
+Ran all test suites.
