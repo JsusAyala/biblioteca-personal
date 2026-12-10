@@ -1,6 +1,9 @@
 const { z } = require('zod');
 const { AppError } = require('../errors');
 
+// Mensajes de validación genéricos en español.
+z.config(z.locales.es());
+
 // Valida y "limpia" (strip de campos desconocidos) body o query con un esquema Zod.
 const validate = (schema, source = 'body') => (req, _res, next) => {
   const result = schema.safeParse(req[source]);
