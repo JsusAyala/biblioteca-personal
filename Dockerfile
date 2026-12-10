@@ -2,7 +2,8 @@ FROM node:24-slim
 ENV NODE_ENV=production
 WORKDIR /app
 COPY package*.json ./
-RUN npm ci --omit=dev
+# better-sqlite3 incluye binarios precompilados; se omite la compilación con node-gyp
+RUN npm ci --omit=dev --ignore-scripts
 COPY src ./src
 COPY public ./public
 RUN mkdir -p /app/data && chown -R node:node /app
